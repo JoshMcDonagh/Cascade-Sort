@@ -2,13 +2,10 @@ FUNCTION CascadeSort(array):
     IF length of array < 2:
         RETURN array
 
-    num_of_buckets ← length of array
-    buckets ← list of empty lists with size num_of_buckets
-
     // Find the minimum and maximum values in the array
     minimum ← array[0]
     maximum ← array[0]
-    
+
     FOR each value in array starting from index 1:
         IF value > maximum:
             maximum ← value
@@ -16,16 +13,17 @@ FUNCTION CascadeSort(array):
             minimum ← value
 
     difference ← maximum - minimum
-    
+
     IF difference = 0:
         RETURN array
 
+    // Initialise buckets
+    num_of_buckets ← length of array
+    buckets ← list of empty lists with size num_of_buckets
+
     // Place values into buckets
     FOR each value in array:
-        IF difference ≠ 0:
-            index ← FLOOR((num_of_buckets - 1) * ((value - minimum) / difference))
-        ELSE:
-            index ← 0
+        index ← FLOOR((num_of_buckets - 1) * ((value - minimum) / difference))
         ADD value to buckets[index]
 
     // Recursively sort non-empty buckets

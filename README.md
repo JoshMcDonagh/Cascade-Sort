@@ -14,7 +14,7 @@ Cascade Sort works by:
 
 Each recursive call operates on its own numerical range, allowing the algorithm to adapt to the distribution of elements within individual buckets.
 
-The complete pseudocode is available in [cascade_sort_pseudocode.txt](cascade_sort_pseudocode.txt).
+The complete pseudocode is available in [pseudocode.txt](pseudocode.txt).
 
 ## Computational Complexity
 
@@ -25,6 +25,26 @@ The complete pseudocode is available in [cascade_sort_pseudocode.txt](cascade_so
 | Worst | O(n²) |
 
 The performance of Cascade Sort depends on the distribution of the input values. Relatively uniform distributions favour an even allocation of elements across buckets, whereas highly skewed distributions may result in deeper recursion.
+
+## Implementations
+
+Cascade Sort is currently implemented in the following programming languages:
+
+- [Python](implementations/python/)
+
+### Python
+
+The Python implementation has no external dependencies.
+
+```python
+from implementations.python.cascade_sort import cascade_sort
+
+array = [42, 5, 17, 15, 98, 45, 19, 3]
+sorted_array = cascade_sort(array)
+
+print(sorted_array)
+# [3, 5, 15, 17, 19, 42, 45, 98]
+```
 
 ## Author
 
