@@ -8,14 +8,17 @@ FUNCTION CascadeSort(array):
     // Find the minimum and maximum values in the array
     minimum ← array[0]
     maximum ← array[0]
+
+    difference ← maximum - minimum
+    
+    IF difference = 0:
+        RETURN array
     
     FOR each value in array starting from index 1:
         IF value > maximum:
             maximum ← value
         ELSE IF value < minimum:
             minimum ← value
-
-    difference ← maximum - minimum
 
     // Place values into buckets
     FOR each value in array:

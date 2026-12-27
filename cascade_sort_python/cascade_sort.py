@@ -10,13 +10,16 @@ def cascade_sort(array):
 
     # Finds minimum and maximum values in the array
     minimum, maximum = array[0], array[0]
+    difference = maximum - minimum
+
+    if difference == 0:
+        return array
+
     for val in array[1:]:
         if val > maximum:
             maximum = val
         elif val < minimum:
             minimum = val
-    
-    difference = maximum - minimum
 
     # Places values into buckets
     for val in array:
